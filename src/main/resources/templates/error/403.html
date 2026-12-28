@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Доступ заборонено')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1><span class="code">403</span> Доступ заборонено</h1>
+    <p class="lead" th:text="${message} ?: 'Ця дія доступна лише власнику плану або адміністратору.'">Ця дія доступна лише власнику плану або адміністратору.</p>
+    <p><a th:href="@{/plans}">До каталогу</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

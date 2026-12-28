@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${locationId} ? 'Редагування локації' : 'Нова локація')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <p class="muted"><a th:href="@{/plans/{id}(id=${plan.id})}" th:text="'← ' + ${plan.title}">план</a></p>
+    <h1 th:text="${locationId} ? 'Редагування локації' : 'Нова локація маршруту'">Локація</h1>
+    <p class="lead" th:unless="${locationId}">Нова локація стає останньою точкою маршруту. Порядок можна змінити стрілками на сторінці плану.</p>
+    <form method="post" class="form" th:object="${form}"
+          th:action="${locationId} ? @{/plans/{p}/locations/{l}/edit(p=${plan.id},l=${locationId})} : @{/plans/{p}/locations(p=${plan.id})}">
+        <input type="hidden" th:field="*{version}">
+        <label>Назва*
+            <input type="text" th:field="*{name}" maxlength="200" required>
+            <span class="err" th:errors="*{name}">err</span></label>
+        <label>Адреса <input type="text" th:field="*{address}"><span class="err" th:errors="*{address}">err</span></label>
+        <div class="row">
+            <label>Широта <input type="number" step="0.000001" th:field="*{latitude}"><span class="err" th:errors="*{latitude}">err</span></label>
+            <label>Довгота <input type="number" step="0.000001" th:field="*{longitude}"><span class="err" th:errors="*{longitude}">err</span></label>
+        </div>
+        <div class="row">
+            <label>Прибуття <input type="datetime-local" th:field="*{arrival}"><span class="err" th:errors="*{arrival}">err</span></label>
+            <label>Виїзд <input type="datetime-local" th:field="*{departure}"><span class="err" th:errors="*{departure}">err</span></label>
+        </div>
+        <label>Витрати в цій точці, <span th:text="${plan.currency}">UAH</span>
+            <input type="number" step="0.01" min="0" th:field="*{budget}"><span class="err" th:errors="*{budget}">err</span></label>
+        <label>Нотатки <textarea th:field="*{notes}" rows="3"></textarea><span class="err" th:errors="*{notes}">err</span></label>
+        <div class="actions">
+            <button type="submit" th:text="${locationId} ? 'Зберегти' : 'Додати локацію'">ok</button>
+            <a th:href="@{/plans/{id}(id=${plan.id})}">Скасувати</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

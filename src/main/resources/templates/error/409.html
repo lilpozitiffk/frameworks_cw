@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Конфлікт змін')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1><span class="code">409</span> Конфлікт змін</h1>
+    <p class="lead" th:text="${message} ?: 'Запис змінили, поки ви його редагували.'">Запис змінили, поки ви його редагували.</p>
+    <p><a th:href="@{/plans}">До каталогу</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Адміністрування')}"></head>
+<body th:with="s=${stats}">
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="wrap">
+    <h1>Адміністрування</h1>
+    <div class="actions">
+        <a class="btn" th:href="@{/admin/plans}">Усі плани</a>
+        <a class="btn" th:href="@{/admin/users}">Користувачі</a>
+        <a class="btn" th:href="@{/actuator}">Actuator</a>
+    </div>
+    <section class="cards">
+        <div class="card"><small>Користувачів</small><b th:text="${s.users}">0</b><small th:text="'адмінів: ' + ${s.admins} + ', заблоковано: ' + ${s.blockedUsers}">x</small></div>
+        <div class="card"><small>Планів</small><b th:text="${s.plans}">0</b><small th:text="'публічних: ' + ${s.publicPlans}">x</small></div>
+        <div class="card"><small>Планів без власника</small><b th:text="${s.orphanPlans}">0</b><small>з бази лабораторних</small></div>
+        <div class="card"><small>Локацій</small><b th:text="${s.locations}">0</b></div>
+    </section>
+    <h2>Бюджети за валютами</h2>
+    <table class="grid">
+        <thead><tr><th>Валюта</th><th>Планів</th><th>Сумарний бюджет</th><th>Середній бюджет</th></tr></thead>
+        <tbody><tr th:each="c : ${s.byCurrency}">
+            <td th:text="${c.currency}">UAH</td><td th:text="${c.plans}">1</td>
+            <td th:text="${@fmt.money(c.totalBudget, c.currency)}">0</td><td th:text="${@fmt.money(c.averageBudget, c.currency)}">0</td>
+        </tr></tbody>
+    </table>
+    <div class="two">
+        <div>
+            <h2>Найактивніші автори</h2>
+            <ol><li th:each="o : ${s.topOwners}" th:text="${o.name} + ' — ' + ${o.count}">x</li></ol>
+        </div>
+        <div>
+            <h2>Популярні локації</h2>
+            <ol><li th:each="l : ${s.topLocations}" th:text="${l.name} + ' — ' + ${l.count}">x</li></ol>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

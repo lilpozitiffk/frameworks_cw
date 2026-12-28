@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Вхід')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="wrap narrow">
+    <h1>Вхід</h1>
+    <p class="flash err" th:if="${param.error}"
+       th:text="${session.SPRING_SECURITY_LAST_EXCEPTION != null and #strings.contains(session.SPRING_SECURITY_LAST_EXCEPTION.class.simpleName, 'Disabled')} ? 'Обліковий запис заблоковано адміністратором.' : 'Неправильний логін або пароль.'">помилка</p>
+    <form method="post" th:action="@{/login}" class="form">
+        <label>Логін <input type="text" name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
+        <div class="actions">
+            <button type="submit">Увійти</button>
+            <a th:href="@{/register}">Ще немає облікового запису?</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

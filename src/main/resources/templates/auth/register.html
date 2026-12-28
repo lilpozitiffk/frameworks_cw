@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Реєстрація')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1>Реєстрація</h1>
+    <form method="post" th:action="@{/register}" th:object="${form}" class="form">
+        <label>Логін <input type="text" th:field="*{username}" autocomplete="username" required>
+            <span class="err" th:errors="*{username}">err</span></label>
+        <label>Пароль <input type="password" th:field="*{password}" autocomplete="new-password" required>
+            <span class="err" th:errors="*{password}">err</span></label>
+        <label>Повторіть пароль <input type="password" th:field="*{confirmPassword}" autocomplete="new-password" required>
+            <span class="err" th:errors="*{confirmPassword}">err</span></label>
+        <div class="actions"><button type="submit">Зареєструватися</button></div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

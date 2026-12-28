@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Користувачі')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="wrap">
+    <h1>Користувачі</h1>
+    <table class="grid">
+        <thead><tr><th>Логін</th><th>Роль</th><th>Стан</th><th>Зареєстровано</th><th>Дії</th></tr></thead>
+        <tbody>
+        <tr th:each="u : ${users}">
+            <td><a th:href="@{/admin/plans(owner=${u.username})}" th:text="${u.username}">user</a></td>
+            <td th:text="${u.role}">USER</td>
+            <td><span class="tag" th:classappend="${u.enabled} ? 'pub' : 'bad'" th:text="${u.enabled} ? 'активний' : 'заблокований'">x</span></td>
+            <td th:text="${@fmt.dateTime(u.createdAt)}">-</td>
+            <td class="row-actions">
+                <form th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post" class="inline">
+                    <input type="hidden" name="role" th:value="${u.admin} ? 'USER' : 'ADMIN'">
+                    <button type="submit" th:text="${u.admin} ? 'Зробити користувачем' : 'Зробити адміном'">x</button>
+                </form>
+                <form th:action="@{/admin/users/{id}/enabled(id=${u.id})}" method="post" class="inline">
+                    <input type="hidden" name="enabled" th:value="${!u.enabled}">
+                    <button type="submit" th:classappend="${u.enabled} ? 'danger' : ''" th:text="${u.enabled} ? 'Заблокувати' : 'Розблокувати'">x</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

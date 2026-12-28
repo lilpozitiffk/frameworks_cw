@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${planId} ? 'Редагування плану' : 'Новий план')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1 th:text="${planId} ? 'Редагування плану' : 'Новий план подорожі'">План</h1>
+    <form method="post" class="form" th:object="${form}"
+          th:action="${planId} ? @{/plans/{id}/edit(id=${planId})} : @{/plans}">
+        <p class="err" th:if="${#fields.hasGlobalErrors()}" th:each="e : ${#fields.globalErrors()}" th:text="${e}">err</p>
+        <input type="hidden" th:field="*{version}">
+        <label>Назва*
+            <input type="text" th:field="*{title}" maxlength="200" required>
+            <span class="err" th:errors="*{title}">err</span></label>
+        <label>Опис
+            <textarea th:field="*{description}" rows="4"></textarea>
+            <span class="err" th:errors="*{description}">err</span></label>
+        <div class="row">
+            <label>Початок <input type="date" th:field="*{startDate}"><span class="err" th:errors="*{startDate}">err</span></label>
+            <label>Кінець <input type="date" th:field="*{endDate}"><span class="err" th:errors="*{endDate}">err</span></label>
+        </div>
+        <div class="row">
+            <label>Бюджет <input type="number" step="0.01" min="0" th:field="*{budget}"><span class="err" th:errors="*{budget}">err</span></label>
+            <label>Валюта* <input type="text" maxlength="3" th:field="*{currency}"><span class="err" th:errors="*{currency}">err</span></label>
+        </div>
+        <label class="check"><input type="checkbox" th:field="*{publicPlan}"> Показувати в публічному каталозі</label>
+        <div class="actions">
+            <button type="submit" th:text="${planId} ? 'Зберегти' : 'Створити план'">ok</button>
+            <a th:href="${planId} ? @{/plans/{id}(id=${planId})} : @{/my/plans}">Скасувати</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

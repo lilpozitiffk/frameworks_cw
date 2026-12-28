@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Некоректний запит')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1><span class="code">400</span> Некоректний запит</h1>
+    <p class="lead" th:text="${message} ?: 'Перевірте адресу або дані форми.'">Перевірте адресу або дані форми.</p>
+    <p><a th:href="@{/plans}">До каталогу</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

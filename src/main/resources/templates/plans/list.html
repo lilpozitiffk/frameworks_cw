@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head(${mode == 'my'} ? 'Мої плани' : (${mode == 'admin'} ? 'Усі плани' : 'Каталог'))}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="wrap">
+    <h1 th:switch="${mode}">
+        <span th:case="'my'">Мої плани подорожей</span>
+        <span th:case="'admin'">Усі плани (адміністратор)</span>
+        <span th:case="*">Каталог публічних планів</span>
+    </h1>
+    <p class="lead" th:if="${mode == 'public'}">Готові маршрути інших мандрівників. Знайдіть план за назвою, датами чи бюджетом і скопіюйте собі.</p>
+
+    <form class="filter" method="get"
+          th:action="${mode == 'my'} ? @{/my/plans} : (${mode == 'admin'} ? @{/admin/plans} : @{/plans})"
+          th:object="${filter}">
+        <label>Пошук <input type="search" th:field="*{q}" placeholder="назва або опис"></label>
+        <label>Від <input type="date" th:field="*{from}"></label>
+        <label>До <input type="date" th:field="*{to}"></label>
+        <label>Бюджет до <input type="number" step="0.01" min="0" th:field="*{maxBudget}"></label>
+        <label>Валюта <input type="text" maxlength="3" size="4" th:field="*{currency}" placeholder="UAH"></label>
+        <label>Період
+            <select th:field="*{timeframe}">
+                <option value="ANY">будь-який</option>
+                <option value="UPCOMING">майбутні</option>
+                <option value="ONGOING">тривають зараз</option>
+                <option value="PAST">минулі</option>
+            </select>
+        </label>
+        <label>Сортування
+            <select th:field="*{sort}">
+                <option value="UPDATED">нещодавно змінені</option>
+                <option value="START_DATE">за датою початку</option>
+                <option value="BUDGET_ASC">бюджет: дешевші</option>
+                <option value="BUDGET_DESC">бюджет: дорожчі</option>
+                <option value="TITLE">за назвою</option>
+            </select>
+        </label>
+        <label th:if="${mode == 'admin'}">Власник <input type="text" th:field="*{owner}"></label>
+        <button type="submit">Знайти</button>
+    </form>
+
+    <p class="muted" th:text="'Знайдено планів: ' + ${page.totalElements}">Знайдено</p>
+
+    <table class="grid" th:unless="${page.empty}">
+        <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Дати</th>
+            <th>Днів</th>
+            <th>Бюджет</th>
+            <th th:if="${mode != 'my'}">Автор</th>
+            <th th:if="${mode != 'public'}">Доступ</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${page.content}">
+            <td><a th:href="@{/plans/{id}(id=${p.id})}" th:text="${p.title}">План</a></td>
+            <td><span th:text="${p.startDate} ? ${#temporals.format(p.startDate, 'dd.MM.yyyy')} : '—'"></span>
+                – <span th:text="${p.endDate} ? ${#temporals.format(p.endDate, 'dd.MM.yyyy')} : '—'"></span></td>
+            <td th:text="${p.days > 0} ? ${p.days} : '—'">3</td>
+            <td th:text="${@fmt.money(p.budget, p.currency)}">100</td>
+            <td th:if="${mode != 'my'}" th:text="${p.ownerName} ?: 'без власника'">user</td>
+            <td th:if="${mode != 'public'}"><span class="tag" th:classappend="${p.publicPlan} ? 'pub' : ''"
+                                                  th:text="${p.publicPlan} ? 'публічний' : 'приватний'">x</span></td>
+        </tr>
+        </tbody>
+    </table>
+    <p class="empty" th:if="${page.empty}">Нічого не знайдено. Змініть умови пошуку<span th:if="${mode == 'my'}"> або <a th:href="@{/plans/new}">створіть перший план</a></span>.</p>
+
+    <nav class="pager" th:if="${page.totalPages > 1}">
+        <a th:if="${page.hasPrevious()}"
+           th:href="@{''(q=${filter.q},from=${filter.from},to=${filter.to},maxBudget=${filter.maxBudget},currency=${filter.currency},timeframe=${filter.timeframe},sort=${filter.sort},owner=${filter.owner},page=${page.number - 1})}">← Назад</a>
+        <span th:text="'Сторінка ' + ${page.number + 1} + ' з ' + ${page.totalPages}">1</span>
+        <a th:if="${page.hasNext()}"
+           th:href="@{''(q=${filter.q},from=${filter.from},to=${filter.to},maxBudget=${filter.maxBudget},currency=${filter.currency},timeframe=${filter.timeframe},sort=${filter.sort},owner=${filter.owner},page=${page.number + 1})}">Далі →</a>
+    </nav>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

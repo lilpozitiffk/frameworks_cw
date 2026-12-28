@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Сторінку не знайдено')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="wrap narrow">
+    <h1><span class="code">404</span> Сторінку не знайдено</h1>
+    <p class="lead" th:text="${message} ?: 'Такого плану чи сторінки немає, або план приватний.'">Такого плану чи сторінки немає, або план приватний.</p>
+    <p><a th:href="@{/plans}">До каталогу</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
